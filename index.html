@@ -115,6 +115,25 @@
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 10px; }
+        
+        /* Map Container to maintain aspect ratio and fit */
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem; /* rounded-xl */
+            margin-bottom: 1rem;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
     </style>
 </head>
 
@@ -195,7 +214,7 @@
                         <i class="fa-solid fa-weight-scale text-blue-500 text-lg"></i>
                     </div>
                     <h4 class="font-bold text-gray-800 text-[15px] mb-1 font-hindi">मोटापा एवं वजन प्रबंधन</h4>
-                    <p class="text-xs text-gray-500 font-hindi leading-snug">वजन कम करने या बढ़ाने के लिए उचित आहार एवं स्वास्थ्य परामर्श।</p>
+                    <p class="text-xs text-gray-500 font-hindi leading-snug">वजन कम करने या बढ़ाने के लिए उचित आहार एवं स्वास्थ्य परामर्श।</p>
                 </div>
 
                 <!-- Service 3 -->
@@ -256,7 +275,7 @@
         </section>
 
         <section class="px-6 mt-10">
-            <h3 class="text-lg font-bold text-gray-900 font-hindi border-l-4 border-ayurveda-500 pl-3 mb-4">हमसे जुड़ें</h3>
+            <h3 class="text-lg font-bold text-gray-900 font-hindi border-l-4 border-ayurveda-500 pl-3 mb-4">हमसे जुड़ें</h3>
             
             <div class="space-y-3">
                 <!-- Instagram -->
@@ -305,19 +324,24 @@
 
         <!-- Address Section -->
         <section class="px-6 mt-10 mb-8">
-            <div class="bg-gray-900 rounded-3xl p-6 text-white relative overflow-hidden shadow-xl">
-                <!-- BG Decoration -->
-                <i class="fa-solid fa-map-location-dot absolute -bottom-4 -right-4 text-8xl text-gray-800 opacity-50"></i>
+            <div class="bg-gray-900 rounded-3xl p-6 text-white relative shadow-xl">
+                <!-- BG Decoration (Moved slightly to accommodate the map) -->
+                <i class="fa-solid fa-map-location-dot absolute top-4 right-4 text-6xl text-gray-800 opacity-30"></i>
                 
                 <div class="relative z-10">
                     <h3 class="text-saffron font-bold text-sm uppercase tracking-widest mb-1">Clinic Address</h3>
                     <h4 class="text-xl font-bold font-heading tracking-wide mb-2">OM HOSPITAL</h4>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-4 max-w-[80%]">
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
                         Hisar Gate, Opp. Hansi Bus Stand, Haryana
                     </p>
+
+                    <!-- Google Maps Embed -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3486.425008156417!2d75.95841899678952!3d29.093131500000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39123960474abc83%3A0xeb16dfbf3390401a!2sOM%20Hospital%20-Best%20Piles%20%7C%20Fissure%20%7C%20Fistula%20Treatment%20in%20Hansi!5e0!3m2!1sen!2sin!4v1787375293500!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
                     
                     <div class="flex gap-3">
-                        <a href="https://maps.google.com/?q=OM+Hospital+Hisar+Gate+Hansi+Haryana" target="_blank" class="bg-ayurveda-600 hover:bg-ayurveda-500 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2">
+                        <a href="https://maps.google.com/?q=OM+Hospital+Hisar+Gate+Hansi+Haryana" target="_blank" class="bg-ayurveda-600 hover:bg-ayurveda-500 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 flex-1 justify-center">
                             <i class="fa-solid fa-location-arrow"></i> Get Directions
                         </a>
                         <button onclick="copyAddress()" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2">
